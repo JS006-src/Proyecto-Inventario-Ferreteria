@@ -4,7 +4,9 @@ import com.mycompany.inventarioferreteria.estructuras.ArbolBinario;
 import com.mycompany.inventarioferreteria.modelo.Producto;
 import com.mycompany.inventarioferreteria.modelo.Usuario;
 import com.mycompany.inventarioferreteria.algoritmos.QuickSort;
+import com.mycompany.inventarioferreteria.algoritmos.MergeSort;
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 public class InventarioFerreteria {
 
@@ -36,6 +38,15 @@ public class InventarioFerreteria {
         QuickSort.sortByName(list);
         for (Producto p : list) {
             System.out.println(p.getName());
+        }
+        
+        List<Producto> byPrice = new ArrayList<>();
+        byPrice.add(new Producto("000000001", "Caro", 1, "A1", new BigDecimal("300"), "a.jpg"));
+        byPrice.add(new Producto("000000002", "Barato", 1, "A1", new BigDecimal("5"), "b.jpg"));
+        byPrice.add(new Producto("000000003", "Medio", 1, "A1", new BigDecimal("40"), "c.jpg"));
+        MergeSort.sortByPrice(byPrice);
+        for (Producto p : byPrice) {
+            System.out.println(p.getName() + " " + p.getPrice());
         }
     }
 }
